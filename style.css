@@ -1,0 +1,599 @@
+:root {
+    color-scheme: light;
+    font-family: 'Segoe UI', sans-serif;
+    color: #242328;
+    background: #f5f4f1;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    z-index: 0;
+    inset: 0;;
+    pointer-events: none;
+    background-image: url("./figgySite.png");
+    background-repeat: repeat;
+    background-size: 275px auto;
+    opacity: 0.28;
+
+    animation: cat-background-scroll 20s linear infinite;
+}
+
+.app {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes cat-background-scroll {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -520px 260px;
+    }
+}
+
+.page-header {
+    margin-bottom: 32px;
+}
+
+.music-player {
+    position: relative;
+    width: max-content;
+    margin: 0 auto 28px;
+}
+
+.music-toggle {
+    padding: 10px 16px;
+    border: 1px solid #e8e5e0;
+    border-radius: 9px;
+    background: #fff;
+    color: #242328;
+    cursor: pointer;
+}
+
+.music-toggle:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.youtube-audio-player {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* h1, h2, p, .subtitle, .song-form, .song-form-button
+{
+    justify-content: center;
+    font-family: 'Tiny5';
+} */
+
+p, #songForm, button, #songName, #genre, #artist, h2
+{
+    font-family: 'Tiny5', sans-serif;
+}
+
+.titleBox
+{
+    text-align: center;
+    padding-top: 10px;
+}
+
+.title
+{
+    font-size: 85px;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-style: normal;
+    text-shadow: #2600ff 1px 0 10px;
+    margin-bottom: 10px;
+}
+
+/*
+h1 {
+    margin-bottom: 8px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -0.055em;
+    line-height: 1.1;
+}
+    */
+
+.subtitle {
+    margin-bottom: 24px;
+    color: #47454e;
+    font-size: 1.3rem;
+    font-style: italic;
+}
+
+.user-input
+{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 30px;
+    padding: 20px;
+    border: 1px solid #e8e5e0;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 8px 28px rgba(37, 32, 54, 0.04);
+}
+
+span
+{
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.song-form, .song-form-button{
+    display: flex;
+    align-items: end;
+    gap: 14px;
+}
+
+.song-form-button
+{
+    justify-content: center;
+}
+
+.song-form button,
+.song-form-button button {
+    font-size: large;
+    min-height: 46px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #6d5dc1;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 400;
+    white-space: nowrap;
+    transition: background 140ms ease, transform 140ms ease;
+}
+
+.song-form button:hover,
+.song-form-button button:hover {
+    transform: translateY(-1px);
+    background: #5e4eae;
+    font-style: italic;
+
+}
+
+.song-form button span,
+.song-form-button button span {
+    margin-left: 6px;
+    font-size: 1.1rem;
+}
+
+.song-form label {
+    display: grid;
+    flex: 1;
+    gap: 8px;
+    color: #55515e;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.song-form input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid #e1dee6;
+    border-radius: 9px;
+    outline: none;
+    background: #fff;
+    color: #242328;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.song-form input::placeholder {
+    color: #aaa6b1;
+}
+
+.song-form input:focus {
+    border-color: #8171cf;
+    box-shadow: 0 0 0 3px rgba(129, 113, 207, 0.14);
+}
+
+
+
+.board-wrap {
+    overflow: hidden;
+    border: 1px solid #e5e2dc;
+    border-radius: 17px;
+    background: #fff;
+    margin: 15px;
+    box-shadow: 0 18px 50px rgba(37, 32, 54, 0.07);
+}
+
+.board-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid #eeece8;
+    text-align: center;
+}
+
+.board-heading h2 {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-weight: 600;
+}
+
+.board-heading p {
+    margin: 0;
+    color: #2f2d37;
+    font-size: 0.82rem;
+    font-style: italic;
+    font-size: 15px;
+}
+
+.song-board {
+    position: relative;
+    min-height: 470px;
+    overflow: hidden;
+    background-color: #fdfcf9;
+    background-image: radial-gradient(#dedbd5 0.8px, transparent 0.8px);
+    background-position: 8px 8px;
+    background-size: 22px 22px;
+    isolation: isolate;
+}
+
+.board-hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(85%, 330px);
+    margin: 0;
+    color: #aaa6ae;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.song-pin {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 11px 7px 7px;
+    border: 1px solid #e8e5ec;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 3px 10px rgba(37, 32, 54, 0.11);
+    color: #393641;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    z-index: 1;
+}
+
+.song-pin:hover {
+    box-shadow: 0 5px 14px rgba(37, 32, 54, 0.17);
+}
+
+.song-pin:active {
+    cursor: grabbing;
+}
+
+.song-pin:focus-visible {
+    outline: 3px solid rgba(109, 93, 193, 0.45);
+    outline-offset: 3px;
+}
+
+.pin-dot {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+.pin-label {
+    display: grid;
+    gap: 1px;
+    text-align: left;
+}
+
+.pin-name {
+    max-width: 220px;
+    overflow: hidden;
+    font-size: 0.79rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+}
+
+.pin-genre {
+    color: #88848f;
+    font-size: 0.68rem;
+}
+
+.board-caption {
+    margin: 0;
+    padding: 13px 22px;
+    color: #47454e;
+    font-size: 0.78rem;
+}
+
+.connection-status {
+    margin: 0;
+    padding: 0 22px 15px;
+    color: #88848f;
+    font-size: 0.78rem;
+}
+
+.connection-status[data-state="error"] {
+    color: #b42318;
+}
+
+.connection-status[data-state="connected"] {
+    color: #36734b;
+}
+
+.song-pin {
+    width: 25px;
+    height: 25px;
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pin-label {
+    display: none;
+}
+
+.pin-artist {
+    color: #55515e;
+    font-size: 0.72rem;
+}
+
+.song-pin:hover,
+.song-pin:focus-visible {
+    width: max-content;
+    height: auto;
+    justify-content: flex-start;
+    gap: 9px;
+    padding: 7px 11px 7px 7px;
+    border-color: #e8e5ec;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 3px 10px rgba(37, 32, 54, 0.11);
+}
+
+.song-pin:hover .pin-label,
+.song-pin:focus-visible .pin-label {
+    display: grid;
+}
+
+.footer-text
+{
+    font-size: 10px;
+    text-align: center;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+}
+
+.cursor-spark {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    color: #fff;
+    font-family: sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    transform: translate(-50%, -50%);
+    animation: cursor-spark-fade 650ms ease-out forwards;
+}
+
+@keyframes cursor-spark-fade {
+    to {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.1);
+    }
+}
+
+
+@media (max-width: 680px) {
+    body {
+        padding: 20px 12px;
+        overflow-x: hidden;
+    }
+
+    .titleBox {
+        padding-top: 0;
+    }
+
+    .title {
+        font-size: clamp(2rem, 9vw, 3.5rem);
+        line-height: 1.1;
+    }
+
+    .subtitle {
+        margin-bottom: 18px;
+        font-size: 1rem;
+    }
+
+    .music-player {
+        margin-bottom: 20px;
+    }
+
+    .user-input {
+        margin: 16px 0;
+        padding: 16px;
+    }
+
+    .song-form {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .song-form label {
+        min-width: 0;
+    }
+
+    .song-form input {
+        font-size: 16px;
+    }
+
+    .song-form button {
+        width: 100%;
+        min-height: 48px;
+    }
+
+    .board-wrap {
+        margin: 16px 0;
+        border-radius: 12px;
+    }
+
+    .board-heading {
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .board-heading h2 {
+        padding: 0;
+    }
+
+    .board-heading .board-caption {
+        max-width: 38ch;
+        padding: 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .board-heading .board-caption br {
+        display: none;
+    }
+
+    .song-board {
+        min-height: clamp(360px, 60vh, 560px);
+    }
+
+    .song-pin {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pin-name {
+        max-width: min(54vw, 220px);
+    }
+
+    .connection-status {
+        padding: 0 14px 14px;
+        text-align: center;
+        line-height: 1.5;
+    }
+}
+
+@media (max-width: 380px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .user-input {
+        padding: 12px;
+    }
+
+    .board-heading {
+        padding: 14px 10px;
+    }
+}
+
+@media (max-width: 680px) {
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 16px 10px;
+    }
+
+    .app {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .board-wrap {
+        width: 100%;
+        min-width: 0;
+        margin: 16px 0;
+    }
+
+    .song-board {
+        width: 100%;
+        height: clamp(480px, 75vh, 760px);
+        height: clamp(480px, 75svh, 760px);
+        min-height: 480px;
+    }
+}
+
+.app {
+    width: min(100%, 1200px);
+    margin-inline: auto;
+    padding: 16px;
+}
+
+.board-wrap {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.song-board {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+}
+
+@media (max-width: 680px) {
+    body {
+        margin: 0;
+        padding: 0;
+    }
+
+    .app {
+        width: 100%;
+        padding: 16px 10px;
+    }
+
+    .board-wrap {
+        margin: 16px 0;
+    }
+
+    .song-board {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+    }
+}

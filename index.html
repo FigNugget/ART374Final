@@ -1,0 +1,76 @@
+<!-- FOR FIREBASE -->
+<!-- firebase.cmd login -->
+<!-- firebase.cmd deploy --only hosting --project finalproj-a45fc -->
+<!-- finalproj-a45fc.firebaseapp.com -->
+<!-- https://console.firebase.google.com/u/1/project/finalproj-a45fc/firestore/databases/-default-/data -->
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tiny5:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        
+        <title>Song Whiteboard</title>
+    </head>
+    <body>
+        <main class="app">
+            <header class="page-header">
+                <div class="titleBox">
+                    <p class="title">Collaborative Song Whiteboard</p>
+                    <p class="subtitle">Add a song, then drag its dot anywhere on the shared board!</p>
+                </div>
+            </header>
+
+            <section class="music-player" aria-label="Background music">
+                <div id="youtubeAudioPlayer" class="youtube-audio-player" aria-hidden="true"></div>
+                <button id="musicToggle" class="music-toggle" type="button" disabled>Loading music...</button>
+            </section>
+
+        <div class="user-input">
+            <form id="songForm" class="song-form">
+                <label>
+                    <span>Song name</span>
+                    <input id="songName" name="songName" placeholder="e.g. Bad Romance" required maxlength="80">
+                </label>
+                <label>
+                    <span>Artist</span>
+                    <input id="artist" name="artist" placeholder="e.g. Lady Gaga" required maxlength="80">
+                </label>
+                <label>
+                    <span>Genre</span>
+                    <input id="genre" name="genre" list="genreSuggestions" placeholder="e.g. Pop" required maxlength="40">
+                    <datalist id="genreSuggestions"></datalist>
+                </label>
+                <button type="submit">Add to board! <span aria-hidden="true">+</span></button>
+            </form>
+        </div>
+
+
+            <section class="board-wrap" aria-label="Song whiteboard">
+                <div class="board-heading">
+                    <h2>Shared board</h2>
+                    <p class="board-caption">Drag any dot to create a masterpiece! 
+                        <br> One dot is an equivalent to a stroke on a masters canvas, so add as many songs as you like!
+                        <br> You can even use other users songs to create your image, but remember: keep it clean!
+                        <br> No gross-ness! Or I'll remotely brick your device! (It's true, I have a button)
+                    </p>
+                    <h2 id="songCount">0 songs</h2>
+                </div>
+                <div id="songBoard" class="song-board" aria-label="Drag song dots around this board">
+                    <p id="boardHint" class="board-hint">Your songs will show up here. Add one above to get started.</p>
+                </div>
+                
+                <p id="connectionStatus" class="connection-status" role="status" aria-live="polite">Connecting to the shared board...</p>
+            </section>
+        </main>
+        <script type="module" src="script.js"></script>
+    </body>
+    <footer>
+        <p class="footer-text">Music: Annoying Cat Song by Misutra © 2023 1674007 Records DK</p>
+    </footer>
+</html>
